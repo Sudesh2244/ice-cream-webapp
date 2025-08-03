@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block body %}
+
+<style>
+    body {
+        font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(120deg, #fff7e6 0%, #fffaf0 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .center-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 12px 40px rgba(255,191,72,0.13);
+        padding: 48px 36px 36px 36px;
+        text-align: center;
+        max-width: 370px;
+        width: 100%;
+        border: 1.5px solid #fcd34d;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .container::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #f59e0b 0%, #facc15 100%);
+        border-radius: 50%;
+        opacity: 0.16;
+        z-index: 0;
+    }
+
+    .container h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        color: #d97706;
+        margin-bottom: 14px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 12px rgba(217,119,6,0.10);
+    }
+
+    .container img {
+        width: 170px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 28px rgba(217,119,6,0.11);
+        border: 3px solid #fbbf24;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .container img:hover {
+        transform: scale(1.09) rotate(-2deg);
+        box-shadow: 0 10px 36px rgba(217,119,6,0.18);
+    }
+
+    .desc {
+        font-size: 1.08rem;
+        color: #b45309;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        text-align: center;
+        background: linear-gradient(90deg, #fef3c7 60%, #fde68a 100%);
+        border-radius: 10px;
+        padding: 12px 10px;
+        box-shadow: 0 2px 10px rgba(217,119,6,0.06);
+    }
+
+    .buy-btn {
+        background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 14px 36px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        box-shadow: 0 2px 14px rgba(217,119,6,0.13);
+        letter-spacing: 1.2px;
+        margin-top: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    .buy-btn:hover {
+        background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+        box-shadow: 0 8px 28px rgba(217,119,6,0.22);
+        transform: translateY(-2px) scale(1.07);
+    }
+</style>
+
+<div class="center-wrapper">
+    <div class="container">
+        <h1>Mango Ice Cream</h1>
+        <img src="https://media.istockphoto.com/id/609931052/photo/homemade-mango-icecream-in-a-cone-selective-focus.jpg?s=612x612&w=0&k=20&c=-tC4k0utVg287E-MGUfmsn7VWaEuoxrMBq9mbSc3d28=" alt="Mango Ice Cream">
+        <div class="desc">
+            Treat yourself to the tropical delight of mango ice cream, bursting with real Alphonso mango flavor.<br>
+            <strong>Sweet, fruity, and summer-perfect!</strong>
+        </div>
+       <a href="/cart5" class="buy-btn">Order Now</a>
+    </div>
+</div>
+
+{% endblock body %}

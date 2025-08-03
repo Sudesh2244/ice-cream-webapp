@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block body %}
+
+<style>
+    body {
+        font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(120deg, #f0fff4 0%, #e6fffa 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .center-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 12px 40px rgba(255,210,128,0.13);
+        padding: 48px 36px 36px 36px;
+        text-align: center;
+        max-width: 370px;
+        width: 100%;
+        border: 1.5px solid #fef9c3;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .container::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #a7f3d0 0%, #34d399 100%);
+        border-radius: 50%;
+        opacity: 0.16;
+        z-index: 0;
+    }
+
+    .container h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        color: #059669;
+        margin-bottom: 14px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 12px rgba(16,185,129,0.10);
+    }
+
+    .container img {
+        width: 170px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 28px rgba(16,185,129,0.11);
+        border: 3px solid #34d399;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .container img:hover {
+        transform: scale(1.09) rotate(-2deg);
+        box-shadow: 0 10px 36px rgba(16,185,129,0.18);
+    }
+
+    .desc {
+        font-size: 1.08rem;
+        color: #065f46;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        text-align: center;
+        background: linear-gradient(90deg, #d1fae5 60%, #a7f3d0 100%);
+        border-radius: 10px;
+        padding: 12px 10px;
+        box-shadow: 0 2px 10px rgba(16,185,129,0.06);
+    }
+
+    .buy-btn {
+        background: linear-gradient(90deg, #34d399 0%, #10b981 100%);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 14px 36px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        box-shadow: 0 2px 14px rgba(16,185,129,0.13);
+        letter-spacing: 1.2px;
+        margin-top: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    .buy-btn:hover {
+        background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+        box-shadow: 0 8px 28px rgba(16,185,129,0.22);
+        transform: translateY(-2px) scale(1.07);
+    }
+</style>
+
+<div class="center-wrapper">
+    <div class="container">
+        <h1>Pistachio Ice Cream</h1>
+        <img src="https://media.istockphoto.com/id/1446627112/photo/cone-ice-cream-in-the-air-against-the-grungy-background.jpg?s=612x612&w=0&k=20&c=XmhJnlisc5UPZZLCp2fb-anibeLCor3VnJvbVs00G9w=" alt="Pistachio Ice Cream">
+        <div class="desc">
+            Delight in the nutty charm of our Pistachio Ice Cream,<br>
+            made with real pistachios and a smooth, creamy texture that melts in your mouth.
+        </div>
+        <button class="buy-btn">Order Now</button>
+    </div>
+</div>
+
+{% endblock body %}

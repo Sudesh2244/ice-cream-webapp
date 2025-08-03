@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock title %}
+{% block body %}
+<style>
+    .about-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 32px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        animation: fadeIn 1s;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+    .about-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: #222;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .ice-cream-logos {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        justify-content: center;
+    }
+    .ice-cream-logo {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+    }
+    .about-section {
+        margin-top: 32px;
+    }
+    .about-section h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    .about-values {
+        font-size: 1.1rem;
+        color: #555;
+        padding-left: 20px;
+    }
+    .about-contact {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .contact-btn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 8px 20px;
+        background: #0078d4;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-decoration: none;
+    }
+    .contact-btn:hover {
+        background: #005fa3;
+    }
+</style>
+<div class="about-container">
+    <div class="ice-cream-logos">
+        <img src="https://cdn-icons-png.flaticon.com/512/3168/3168604.png" alt="Ice Cream Logo 1" class="ice-cream-logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2913/2913584.png" alt="Ice Cream Logo 2" class="ice-cream-logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3460/3460441.png" alt="Ice Cream Logo 3" class="ice-cream-logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2454/2454297.png" alt="Ice Cream Logo 4" class="ice-cream-logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Ice Cream Logo 5" class="ice-cream-logo">
+    </div>
+    <h1 class="about-title">About Us</h1>
+    <hr style="border: none; border-top: 2px solid #eee; margin-bottom: 24px;">
+    <p style="font-size: 1.2rem; color: #444; line-height: 1.7;">
+        Welcome to our website! We blend modern design with classic values to deliver a unique experience. 
+        Our mission is to provide quality, reliability, and timeless style in everything we do.
+    </p>
+    <div class="about-section">
+        <h2>Our Values</h2>
+        <ul class="about-values">
+            <li>Integrity & Trust</li>
+            <li>Innovation & Excellence</li>
+            <li>Respect for Tradition</li>
+        </ul>
+    </div>
+    <div class="about-section">
+        <h2>Contact</h2>
+        <p class="about-contact">
+            Email: <a href="mailto:sudeshkamthekar673@gmail.com">sudeshkamthekar673@gmail.com</a><br>
+            Phone: <a href="tel:+919324590148">9324590148</a>
+        </p>
+        <a href="mailto:sudeshkamthekar673@gmail.com" class="contact-btn">Email Us</a>
+    </div>
+</div>
+{% endblock body %}

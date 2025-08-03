@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block body %}
+
+<style>
+    body {
+        font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(120deg, #e6fff7 0%, #f0faff 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .center-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 12px 40px rgba(72,255,190,0.13);
+        padding: 48px 36px 36px 36px;
+        text-align: center;
+        max-width: 370px;
+        width: 100%;
+        border: 1.5px solid #bbf7d0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .container::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #34d399 0%, #60a5fa 100%);
+        border-radius: 50%;
+        opacity: 0.16;
+        z-index: 0;
+    }
+
+    .container h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        color: #059669;
+        margin-bottom: 14px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 12px rgba(5,150,105,0.10);
+    }
+
+    .container img {
+        width: 170px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 28px rgba(5,150,105,0.11);
+        border: 3px solid #34d399;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .container img:hover {
+        transform: scale(1.09) rotate(-2deg);
+        box-shadow: 0 10px 36px rgba(5,150,105,0.18);
+    }
+
+    .desc {
+        font-size: 1.08rem;
+        color: #047857;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        text-align: center;
+        background: linear-gradient(90deg, #d1fae5 60%, #a7f3d0 100%);
+        border-radius: 10px;
+        padding: 12px 10px;
+        box-shadow: 0 2px 10px rgba(5,150,105,0.06);
+    }
+
+    .buy-btn {
+        background: linear-gradient(90deg, #34d399 0%, #10b981 100%);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 14px 36px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        box-shadow: 0 2px 14px rgba(5,150,105,0.13);
+        letter-spacing: 1.2px;
+        margin-top: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    .buy-btn:hover {
+        background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+        box-shadow: 0 8px 28px rgba(5,150,105,0.22);
+        transform: translateY(-2px) scale(1.07);
+    }
+
+    .features {
+        margin: 22px 0 12px 0;
+        text-align: left;
+        padding: 0 10px;
+    }
+
+    .features h2 {
+        font-size: 1.15rem;
+        color: #047857;
+        margin-bottom: 8px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .features ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .features li {
+        font-size: 1rem;
+        color: #4b5563;
+        margin-bottom: 8px;
+        padding-left: 22px;
+        position: relative;
+    }
+
+    .features li::before {
+        content: "🌿";
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .rating {
+        margin: 16px 0 0 0;
+        font-size: 1.15rem;
+        color: #34d399;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .rating .star {
+        font-size: 1.3rem;
+        color: #34d399;
+        margin-right: 2px;
+    }
+
+    .social-links {
+        margin-top: 22px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .social-links a {
+        color: #047857;
+        font-size: 1.5rem;
+        text-decoration: none;
+        transition: color 0.2s, transform 0.2s;
+        background: #d1fae5;
+        border-radius: 50%;
+        padding: 8px;
+        box-shadow: 0 2px 8px rgba(5,150,105,0.07);
+    }
+
+    .social-links a:hover {
+        color: #10b981;
+        transform: scale(1.15);
+        background: #ecfdf5;
+    }
+</style>
+
+<div class="center-wrapper">
+    <div class="container">
+        <h1>Mint Ice Cream</h1>
+        <img src="https://media.istockphoto.com/id/1147411052/photo/sweet-homemade-mint-ice-cream-with-fresh-mint-leaf.jpg?s=612x612&w=0&k=20&c=htSGSNW2O86sxYSRV1BPZcAcAGGvBtZ7tFV8ewnX-gg=" alt="Mint Ice Cream">
+        <div class="desc">
+            Refresh your senses with our cool mint ice cream, blended with fresh mint leaves and creamy vanilla.<br>
+            <strong>Chill, creamy, and deliciously minty!</strong>
+        </div>
+       <a href="/cart3" class="buy-btn">Order Now</a>
+    </div>
+</div>
+
+{% endblock body %}

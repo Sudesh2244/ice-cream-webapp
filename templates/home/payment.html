@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block body %}
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+    padding: 2rem;
+  }
+
+  .payment-container {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .payment-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #d63384;
+  }
+
+  .payment-container input,
+  .payment-container button {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 1rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+  }
+
+  .payment-container button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+
+  .payment-container button:hover {
+    background-color: #ff1493;
+  }
+</style>
+
+<div class="payment-container">
+  <h2>Complete Your Order</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="amount" placeholder="Amount (₹)" value="89" required>
+    <a href="/payment_success" class="btn pay-btn">Pay Now</a>
+  </form>
+</div>
+
+{% endblock %}

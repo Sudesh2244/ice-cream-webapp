@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block body %}
+
+<style>
+    body {
+        font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(120deg, #eef4ff 0%, #f5f9ff 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .center-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 12px 40px rgba(99,102,241,0.13);
+        padding: 48px 36px 36px 36px;
+        text-align: center;
+        max-width: 370px;
+        width: 100%;
+        border: 1.5px solid #c7d2fe;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .container::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #6366f1 0%, #a78bfa 100%);
+        border-radius: 50%;
+        opacity: 0.16;
+        z-index: 0;
+    }
+
+    .container h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        color: #4f46e5;
+        margin-bottom: 14px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 12px rgba(79,70,229,0.10);
+    }
+
+    .container img {
+        width: 170px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 28px rgba(79,70,229,0.11);
+        border: 3px solid #6366f1;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .container img:hover {
+        transform: scale(1.09) rotate(-2deg);
+        box-shadow: 0 10px 36px rgba(79,70,229,0.18);
+    }
+
+    .desc {
+        font-size: 1.08rem;
+        color: #3730a3;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        text-align: center;
+        background: linear-gradient(90deg, #e0e7ff 60%, #c7d2fe 100%);
+        border-radius: 10px;
+        padding: 12px 10px;
+        box-shadow: 0 2px 10px rgba(79,70,229,0.06);
+    }
+
+    .buy-btn {
+        background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 14px 36px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        box-shadow: 0 2px 14px rgba(79,70,229,0.13);
+        letter-spacing: 1.2px;
+        margin-top: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    .buy-btn:hover {
+        background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+        box-shadow: 0 8px 28px rgba(79,70,229,0.22);
+        transform: translateY(-2px) scale(1.07);
+    }
+
+    .features {
+        margin: 22px 0 12px 0;
+        text-align: left;
+        padding: 0 10px;
+    }
+
+    .features h2 {
+        font-size: 1.15rem;
+        color: #4338ca;
+        margin-bottom: 8px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .features ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .features li {
+        font-size: 1rem;
+        color: #4b5563;
+        margin-bottom: 8px;
+        padding-left: 22px;
+        position: relative;
+    }
+
+    .features li::before {
+        content: "🫐";
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .rating {
+        margin: 16px 0 0 0;
+        font-size: 1.15rem;
+        color: #6366f1;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .rating .star {
+        font-size: 1.3rem;
+        color: #6366f1;
+        margin-right: 2px;
+    }
+
+    .social-links {
+        margin-top: 22px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .social-links a {
+        color: #4f46e5;
+        font-size: 1.5rem;
+        text-decoration: none;
+        transition: color 0.2s, transform 0.2s;
+        background: #e0e7ff;
+        border-radius: 50%;
+        padding: 8px;
+        box-shadow: 0 2px 8px rgba(79,70,229,0.07);
+    }
+
+    .social-links a:hover {
+        color: #6366f1;
+        transform: scale(1.15);
+        background: #eef2ff;
+    }
+</style>
+
+<div class="center-wrapper">
+    <div class="container">
+        <h1>Blueberry Ice Cream</h1>
+        <img src="https://media.istockphoto.com/id/1257354506/photo/blueberry-ice-cream-in-waffle-cone.jpg?s=612x612&w=0&k=20&c=CUo_DZam-coEXHifOnNC3qbIrnJlfduVbK1rytTZ2QM=" alt="Blueberry Ice Cream">
+        <div class="desc">
+            Indulge in the bold and tangy flavor of our blueberry ice cream, made from real blueberries and rich cream.<br>
+            <strong>Fruity, creamy, and unforgettable!</strong>
+        </div>
+       <a href="/cart4" class="buy-btn">Order Now</a>
+    </div>
+</div>
+
+{% endblock body %}
