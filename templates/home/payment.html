@@ -1,59 +1,164 @@
 {% extends "base.html" %}
 {% block body %}
-
 <style>
   body {
-    font-family: 'Montserrat', sans-serif;
-    background: linear-gradient(135deg, #fff0f5, #ffe4e1);
-    padding: 2rem;
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #fdf6e3 0%, #f5e8ff 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
   }
 
-  .payment-container {
-    max-width: 500px;
-    margin: auto;
+  .center-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
     background: #fff;
-    padding: 2rem;
-    border-radius: 20px;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
-  }
-
-  .payment-container h2 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #d63384;
-  }
-
-  .payment-container input,
-  .payment-container button {
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(120,72,255,0.13);
+    padding: 36px;
+    max-width: 800px;
     width: 100%;
-    padding: 0.8rem;
-    margin-top: 1rem;
-    border-radius: 10px;
-    border: 1px solid #ccc;
+    border: 1.5px solid #e9d5ff;
   }
 
-  .payment-container button {
-    background-color: #ff69b4;
+  h1 {
+    text-align: center;
+    color: #0c5490ff;
+    margin-bottom: 24px;
+  }
+
+  .payment-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .payment-tab {
+    flex: 1 1 120px;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: #eee;
+    cursor: pointer;
+    user-select: none;
+    border: 2px solid transparent;
+  }
+
+  .payment-tab.active {
+    background: #c41515ff;
     color: white;
-    border: none;
-    font-weight: bold;
-    transition: background 0.3s;
+    border-color: #810822ff;
   }
 
-  .payment-container button:hover {
-    background-color: #ff1493;
+  .payment-section {
+    display: none;
+    margin-top: 16px;
+  }
+
+  .payment-section.active {
+    display: block;
+  }
+
+  label {
+    display: block;
+    margin: 12px 0 4px;
+    color: #a30d35ff;
+    font-weight: 600;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  .btn {
+    background: linear-gradient(90deg, #a1153bff 0%, #a78bfa 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 36px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  .btn:hover {
+    background: linear-gradient(90deg, #0e79d0ff 0%, #0fb014ff 100%);
   }
 </style>
 
-<div class="payment-container">
-  <h2>Complete Your Order</h2>
-  <form method="POST">
-    {% csrf_token %}
-    <input type="text" name="name" placeholder="Your Name" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="text" name="amount" placeholder="Amount (₹)" value="89" required>
-    <a href="/payment_success" class="btn pay-btn">Pay Now</a>
-  </form>
+<div class="center-wrapper">
+  <div class="container">
+    <h1>Payment Options</h1>
+
+    <div class="payment-options">
+      <div class="payment-tab active" data-method="card">💳 Card</div>
+      <div class="payment-tab" data-method="upi">🏦 UPI</div>
+      <div class="payment-tab" data-method="wallet">📱 Wallet</div>
+    </div>
+
+    <form>
+      <div class="payment-section active" id="card">
+        <label>Name on Card</label>
+        <input type="text" placeholder="Sudesh Kamthekar">
+        <label>Card Number</label>
+        <input type="text" placeholder="1234 5678 9012 3456">
+        <label>Expiry</label>
+        <input type="text" placeholder="MM/YY">
+        <label>CVV</label>
+        <input type="password" placeholder="***">
+      </div>
+
+      <div class="payment-section" id="upi">
+        <label>Enter UPI ID</label>
+        <input type="text" placeholder="yourname@upi">
+      </div>
+
+      <div class="payment-section" id="wallet">
+        <label>Select Wallet</label>
+        <select>
+          <option>Paytm</option>
+          <option>PhonePe</option>
+          <option>Google Pay</option>
+          <option>Amazon Pay</option>
+        </select>
+        <label>Registered Mobile</label>
+        <input type="text" placeholder="9876543210">
+      </div>
+
+
+
+      <button class="btn pay-btn" formaction="/done" type="submit">Pay Now</button>
+    </form>
+  </div>
 </div>
 
+<script>
+  const tabs = document.querySelectorAll(".payment-tab");
+  const sections = document.querySelectorAll(".payment-section");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+
+      sections.forEach(sec => {
+        sec.classList.remove("active");
+        if (sec.id === tab.dataset.method) sec.classList.add("active");
+      });
+    });
+  });
+</script>
 {% endblock %}

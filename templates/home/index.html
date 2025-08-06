@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock title %}
 
+
+
 {% block body %}
 <style>
   .carousel-inner img {
@@ -39,7 +41,23 @@
   .btn-group .btn {
     min-width: 70px;
   }
+
+  .btn-outline-primary {
+    color: #7B3F00;
+    border-color: #7B3F00;
+  }
+  
+  
+  
+
+
 </style>
+<!-- Loader -->
+  <div id="loader"><div class="ice-cream" style="color: white; font-weight: bold; font-family: cursor;">
+  🍦Fresh IceCream🍦
+</div>
+
+  </div>
 
 <div class="container">
   <div id="carouselExampleCaptions" class="carousel slide mb-5" data-bs-ride="carousel">
@@ -49,25 +67,41 @@
       <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
     </div>
     <div class="carousel-inner">
-      <div class="carousel-item active">
-        <img src="https://media.istockphoto.com/id/1893251215/photo/ice-cream.webp?a=1&b=1&s=612x612&w=0&k=20&c=wbpsoTFKBg68gU1ZbJXtdauiBCBLkiovl2NlheFrmTg=" class="d-block w-100" alt="Three waffle cones filled with scoops of yellow, pink, and light brown ice cream">
-        <div class="carousel-caption d-none d-md-block">
-          <h1 class="fw-bold">Welcome</h1>
-          <p>We serve sweet and delightful ice creams</p>
-        </div>
-      </div>
+<div class="carousel-item active">
+  <img src="https://images.unsplash.com/photo-1600103377176-1ee12e3458f5?q=80&w=2006&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="Three waffle cones filled with scoops of yellow, pink, and light brown ice cream"
+  class="d-block w-100"
+       alt="Chocolate Ice Cream"
+       style="height: 500px; object-fit: cover; object-position: center;">
+  
+  <div class="carousel-caption d-none d-md-block" style="top: 40px; bottom: auto; position: absolute;">
+    <h1 class="fw-bold" style="font-weight: 1000; color:rgba(59, 129, 195, 1);">Welcome</h1>
+    <p style="font-weight: 600; color:rgba(202, 80, 129, 1);">We serve sweet and delightful ice creams</p>
+  </div>
+</div>
+
+<div class="carousel-item">
+  <img src="https://images.unsplash.com/photo-1602829331360-914620637a53?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGNob2NvbGF0ZSUyMGljZSUyMGNyZWFtfGVufDB8fDB8fHww" 
+       class="d-block w-100"
+       alt="Chocolate Ice Cream"
+       style="height: 500px; object-fit: cover; object-position: center;">
+  
+  <div class="carousel-caption d-none d-md-block" style="color: #7B3F00;">
+    <h1>Chocolate Day!</h1>
+    <p>Our special chocolate ice cream is a must-try</p>
+  </div>
+</div>
+      
       <div class="carousel-item">
-        <img src="https://media.istockphoto.com/id/2153490093/photo/three-glasses-of-ice-cream-with-balls-decorated-on-table.webp?a=1&b=1&s=612x612&w=0&k=20&c=2VL4XB7MVio8ZKV5xXgyasGbp-_1ZvF6_cWoR4KpQGk=" class="d-block w-100" alt="Chocolate Ice Cream">
-        <div class="carousel-caption d-none d-md-block" style="color: #7B3F00;">
-          <h1>Chocolate Day!</h1>
-          <p>Our special chocolate ice cream is a must-try</p>
-        </div>
-      </div>
-      <div class="carousel-item">
-        <img src="https://media.istockphoto.com/id/2152882524/photo/multicolored-ice-cream-cones-and-fruits-shot-from-above-on-gray-background.webp?a=1&b=1&s=612x612&w=0&k=20&c=7qdnYss-LCyOqz3lISzShqalpP4j6x46LnM4yH8VK1w=" class="d-block w-100" alt="Strawberry Ice Cream">
-        <div class="carousel-caption d-none d-md-block">
-          <h1 style="color:rgb(234, 229, 231);">Strawberry Bomb</h1>
-          <p>The most favorite one</p>
+       
+        <img src="https://plus.unsplash.com/premium_photo-1713712682614-c4fc0cbbfb89?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="Strawberry Ice Cream"
+       class="d-block w-100"
+       alt="Chocolate Ice Cream"
+       style="height: 500px; object-fit: cover; object-position: center;">
+       
+  
+        <div class="carousel-caption d-none d-md-block" style="top: 20px; bottom: auto; position: absolute;">
+          <h1 style="color:rgba(202, 80, 129, 1);">Strawberry Bomb</h1>
+          <p  style="color:rgba(202, 80, 129, 1);">The most favorite one</p>
         </div>
       </div>
     </div>

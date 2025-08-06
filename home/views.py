@@ -1,6 +1,8 @@
 from django.shortcuts import render,HttpResponse
 from datetime import datetime
 from home.models import Contact
+from django.contrib import messages
+
 def index(request):
     context ={
        'var1':"This is var1",
@@ -21,8 +23,9 @@ def contact(request):
               return f"{self.name} - {self.email}"
 
         contact.save()
-        return HttpResponse("Thank you for your message!")
-   
+        messages.success(request, "Your message has been send.")
+
+        
         
         
     
@@ -109,8 +112,15 @@ def cart9(request):
     # This function can be used to handle specific view logic if needed
     return render(request, 'home/cart9.html')  # Replace 'cart.html' with your actual template
 #####################################################################################################################333333
+
+def cart10(request):
+    # This function can be used to handle specific view logic if needed
+    return render(request, 'home/cart10.html')  # Replace 'cart.html' with your actual template
+
+############################################################################################
 def payment(request):
-    # This function can be used to handle specific payment logic if needed
+    # This function can be used to handle specific view logic if needed
     return render(request, 'home/payment.html')  # Replace 'payment.html' with your actual template
-
-
+def done(request):
+    # This function can be used to handle specific view logic if needed
+    return render(request, 'home/done.html')  # Replace 'done.html' with your actual template

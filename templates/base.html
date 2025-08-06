@@ -1,133 +1,219 @@
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sudesh IceCream{% endblock title %}</title>
 
-<style>
-  .navbar {
-    background: linear-gradient(135deg, #ff758c, #ff7eb3); /* Cool gradient */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
-  .navbar-brand {
-    font-weight: bold;
-    font-size: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #fff;
-  }
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  .nav-link {
-    color: #fff !important;
-    font-weight: 500;
-    text-transform: capitalize;
-    transition: color 0.3s ease;
-  }
+  <style>
+    /* Global font */
+    body {
+      font-family: 'Poppins', sans-serif;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      margin: 0;
+      padding: 0;
+    }
 
-  .nav-link:hover,
-  .dropdown-item:hover {
-    color: #ffeaa7 !important;
-  }
+    body.page-loaded {
+      opacity: 1;
+    }
 
-  .dropdown-menu {
-    background: #ff7eb3;
-    border-radius: 8px;
-    border: none;
-  }
+    /* Navbar styling */
+    .navbar {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
 
-  .dropdown-item {
-    color: white;
-    font-weight: 500;
-  }
+    .navbar-brand {
+      font-weight: 600;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
 
-  .form-control {
-    border-radius: 20px;
-  }
+    .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
 
-  .btn-outline-success {
-    border-color: white;
-    color: white;
-    border-radius: 20px;
-  }
+    .nav-link:hover,
+    .dropdown-item:hover {
+      color: #ffeaa7 !important;
+    }
 
-  .btn-outline-success:hover {
-    background-color: white;
-    color: #328db4ff;
-  }
+    .dropdown-menu {
+      background: #ff7eb3;
+      border-radius: 8px;
+      border: none;
+    }
 
-  
-</style>
+    .dropdown-item {
+      color: white;
+      font-weight: 500;
+    }
 
+    .form-control {
+      border-radius: 20px;
+    }
 
+    .btn-outline-success {
+      border-color: white;
+      color: white;
+      border-radius: 20px;
+    }
 
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    .btn-outline-success:hover {
+      background-color: white;
+      color: #ff7eb3;
+    }
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    /* Loader animation */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+    
+  background: linear-gradient(145deg, #ff7eb3, #ff758c, #ff7eb3);
+  /* other styles remain */
 
-    <title>{% block title %}SUDESH iceCream{% endblock title %}</title>
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: splashFadeOut 1s ease-in-out forwards;
+      animation-delay: 2.0s;
+    }
 
+    .ice-cream {
+      font-size: 3rem;
+      animation: melt 1.5s ease-in-out infinite alternate;
+    }
 
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-lg navbar-dark  bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Sudesh IceCreams</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#"></a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/home">home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/about">about us</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Services
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="/services">IceCreams</a></li>
-            <li><a class="dropdown-item" href="/services">softy</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">family pack</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/contact">contact</a>
-        </li>
-      </ul>
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
-    </div>
-  </div>
-</nav>
-{%block body%}
+    @keyframes melt {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(10px) scaleY(0.9);
+        opacity: 0.8;
+      }
+    }
 
-
-
-{%endblock body%}
+    @keyframes splashFadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% {
+        opacity: 0;
+        transform: scale(0.95);
+        visibility: hidden;
+      }
+    }
 
 
     
+  </style>
+</head>
 
-    <!-- Optional JavaScript; choose one of the two! -->
+<body>
+  <div id="loader">
+<div class="ice-cream" style="color: white; font-weight: bold; font-family: cursor;">
+  🍦Fresh IceCream🍦
+</div>
+  </div>
+  
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Fresh IceCreams</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Services
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/services">IceCreams</a></li>
+              <li><a class="dropdown-item" href="/services">Softy</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Family Pack</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+        </ul>
+        <form class="d-flex">
+          <input class="form-control me-2" type="search" placeholder="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
 
-    <!-- Option 1: Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+     {% if messages %}
+     {% for message in messages %}
 
-    <!-- Option 2: Separate Popper and Bootstrap JS -->
-    <!--
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
-    -->
-  </body>
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show my-0 py-0" role="alert">
+{{ message }}  
+<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+    {% endfor %}
+
+{% endif %}
+
+  {% block body %}
+  {% endblock body %}
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Page Animation Script -->
+  <script>
+    const loader = document.getElementById("loader");
+    const firstVisit = !localStorage.getItem("visitedBefore");
+
+    if (firstVisit) {
+      localStorage.setItem("visitedBefore", "true");
+      window.addEventListener("load", () => {
+        document.body.classList.add("page-loaded");
+        setTimeout(() => {
+          if (loader) loader.remove();
+        }, 2500);
+      });
+    } else {
+      if (loader) loader.remove();
+      document.body.classList.add("page-loaded");
+    }
+
+    // Smooth page transition
+    document.querySelectorAll('a').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+
+      link.addEventListener('click', function (e) {
+        if (this.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+        e.preventDefault();
+        document.body.classList.remove("page-loaded");
+        setTimeout(() => {
+          window.location.href = this.href;
+        }, 400);
+      });
+    });
+  </script>
+</body>
 </html>

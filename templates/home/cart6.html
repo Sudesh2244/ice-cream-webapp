@@ -3,7 +3,7 @@
 <style>
   body {
     font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(120deg, #fff0f5 0%, #ffe4ec 100%);
+    background: linear-gradient(120deg, #e0ffe7 0%, #d0f5de 100%);
     margin: 0;
     padding: 0;
     min-height: 100vh;
@@ -19,12 +19,12 @@
   .container {
     background: #fff;
     border-radius: 22px;
-    box-shadow: 0 12px 40px rgba(255, 105, 180, 0.13);
+    box-shadow: 0 12px 40px rgba(72, 187, 120, 0.13);
     padding: 48px 36px 36px 36px;
     text-align: center;
     max-width: 420px;
     width: 100%;
-    border: 1.5px solid #ffcce0;
+    border: 1.5px solid #bbf7d0;
     position: relative;
     overflow: hidden;
   }
@@ -36,7 +36,7 @@
     left: -50px;
     width: 120px;
     height: 120px;
-    background: radial-gradient(circle, #ff8fa3 0%, #ffd1dc 100%);
+    background: radial-gradient(circle, #4ade80 0%, #84cc16 100%);
     border-radius: 50%;
     opacity: 0.16;
     z-index: 0;
@@ -44,11 +44,11 @@
 
   .container h1 {
     font-size: 2.2rem;
-    color: #ec4899;
+    color: #15803d;
     margin-bottom: 14px;
     font-weight: 800;
     letter-spacing: 2px;
-    text-shadow: 0 2px 12px rgba(236, 72, 153, 0.10);
+    text-shadow: 0 2px 12px rgba(21, 128, 61, 0.1);
   }
 
   .container img {
@@ -57,25 +57,25 @@
     object-fit: cover;
     border-radius: 50%;
     margin-bottom: 16px;
-    box-shadow: 0 6px 28px rgba(255, 105, 180, 0.11);
-    border: 3px solid #ff8fa3;
+    box-shadow: 0 6px 28px rgba(34,197,94,0.12);
+    border: 3px solid #84cc16;
     transition: transform 0.3s, box-shadow 0.3s;
   }
 
   .container img:hover {
     transform: scale(1.09) rotate(-2deg);
-    box-shadow: 0 10px 36px rgba(255, 105, 180, 0.18);
+    box-shadow: 0 10px 36px rgba(34,197,94,0.18);
   }
 
   .desc {
     font-size: 1.08rem;
-    color: #db2777;
+    color: #166534;
     margin-bottom: 20px;
     line-height: 1.6;
-    background: linear-gradient(90deg, #ffe4ec 60%, #ffb6c1 100%);
+    background: linear-gradient(90deg, #dcfce7 60%, #bbf7d0 100%);
     border-radius: 10px;
     padding: 12px 10px;
-    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.06);
+    box-shadow: 0 2px 10px rgba(34,197,94,0.06);
   }
 
   form {
@@ -84,7 +84,7 @@
 
   label {
     font-weight: 600;
-    color: #be185d;
+    color: #065f46;
     margin-bottom: 8px;
     display: block;
     text-align: left;
@@ -92,14 +92,14 @@
 
   #qty-value {
     font-weight: bold;
-    color: #ec4899;
+    color: #15803d;
   }
 
   input[type="range"] {
     width: 100%;
     height: 6px;
     border-radius: 4px;
-    background: linear-gradient(to right, #ff8fa3 0%, #ffb6c1 100%);
+    background: linear-gradient(to right, #86efac 0%, #84cc16 100%);
     appearance: none;
     outline: none;
     margin-bottom: 20px;
@@ -110,18 +110,18 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #ec4899;
+    background: #22c55e;
     cursor: pointer;
     box-shadow: 0 0 4px rgba(0,0,0,0.2);
     transition: background 0.3s ease;
   }
 
   input[type="range"]::-webkit-slider-thumb:hover {
-    background: #db2777;
+    background: #15803d;
   }
 
   .btn {
-    background: linear-gradient(90deg, #ff8fa3 0%, #ffb6c1 100%);
+    background: linear-gradient(90deg, #84cc16 0%, #4ade80 100%);
     color: #fff;
     border: none;
     border-radius: 14px;
@@ -130,7 +130,7 @@
     font-weight: 700;
     cursor: pointer;
     transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
-    box-shadow: 0 2px 14px rgba(236, 72, 153, 0.13);
+    box-shadow: 0 2px 14px rgba(34,197,94,0.13);
     margin-top: 10px;
     display: block;
     width: 100%;
@@ -138,35 +138,28 @@
   }
 
   .btn:hover {
-    background: linear-gradient(90deg, #ffb6c1 0%, #ff8fa3 100%);
-    box-shadow: 0 8px 28px rgba(236, 72, 153, 0.22);
+    background: linear-gradient(90deg, #4ade80 0%, #84cc16 100%);
+    box-shadow: 0 8px 28px rgba(34,197,94,0.22);
     transform: translateY(-2px) scale(1.05);
-  }
-
-  .pay-btn {
-    background: linear-gradient(90deg, #34d399 0%, #10b981 100%);
-  }
-
-  .pay-btn:hover {
-    background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
   }
 </style>
 
 <div class="center-wrapper">
   <div class="container">
     <h1>Pistachio Ice Cream</h1>
-    <img src="https://media.istockphoto.com/id/177247434/photo/pistachio-ice-cream-in-a-bowl.jpg?s=612x612&w=0&k=20&c=d0rk_4YlZGwd-5-3wo4w8GD1ypSiOYXG2dcxuZP0ZbU=" alt="Pistachio Ice Cream">
-
+    <img src="https://media.istockphoto.com/id/1446627112/photo/cone-ice-cream-in-the-air-against-the-grungy-background.jpg?s=612x612&w=0&k=20&c=XmhJnlisc5UPZZLCp2fb-anibeLCor3VnJvbVs00G9w=" alt="Pistachio Ice Cream">
+    
     <div class="desc">
-      <strong>Total Price: ₹<span id="total-price">89</span></strong>
+      <strong>Total Price: ₹<span id="total-price">99</span></strong>
     </div>
 
     <form action="/add-to-cart" method="post">
       {% csrf_token %}
       <label for="quantity">Quantity: <span id="qty-value">1</span></label>
-      <input type="range" id="quantity" name="quantity" min="1" max="10" value="1" oninput="updatePrice(this.value)">
+      <input type="range" id="quantity" name="quantity" min="1" max="10" value="1"
+        oninput="updatePrice(this.value)">
 
-      <button class="btn pay-btn" formaction="/pay-now" type="submit">Pay Now</button>
+      <a href="/payment" class="btn">Pay Now</a>
     </form>
   </div>
 </div>

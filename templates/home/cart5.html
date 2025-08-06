@@ -1,183 +1,204 @@
 {% extends "base.html" %}
+
 {% block body %}
-<style>
-  body {
-    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(120deg, #fff8e1 0%, #ffebc5 100%);
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-  }
 
-  .center-wrapper {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+    <style>
+      /* Basic reset and body styling with the new golden mango theme */
+      body {
+        font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(120deg, #fffbe6 0%, #fff2cc 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
 
-  .container {
-    background: #fff;
-    border-radius: 22px;
-    box-shadow: 0 12px 40px rgba(255, 187, 51, 0.15);
-    padding: 48px 36px 36px 36px;
-    text-align: center;
-    max-width: 420px;
-    width: 100%;
-    border: 1.5px solid #ffe08a;
-    position: relative;
-    overflow: hidden;
-  }
+      /* Wrapper to center the main container */
+      .center-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 1rem;
+      }
 
-  .container::before {
-    content: "";
-    position: absolute;
-    top: -50px;
-    left: -50px;
-    width: 120px;
-    height: 120px;
-    background: radial-gradient(circle, #ffe066 0%, #fff3cd 100%);
-    border-radius: 50%;
-    opacity: 0.18;
-    z-index: 0;
-  }
+      /* Main product card container with the new theme */
+      .container {
+        background: #fffdf5;
+        border-radius: 22px;
+        box-shadow: 0 12px 40px rgba(255, 183, 0, 0.14);
+        padding: 48px 36px 36px 36px;
+        text-align: center;
+        max-width: 370px;
+        width: 100%;
+        border: 1.5px solid #fde68a;
+        position: relative;
+        overflow: hidden;
+      }
 
-  .container h1 {
-    font-size: 2.2rem;
-    color: #d97706;
-    margin-bottom: 14px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-shadow: 0 2px 12px rgba(234, 179, 8, 0.1);
-  }
+      /* Decorative background element */
+      .container::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #fbbf24 0%, #fef3c7 100%);
+        border-radius: 50%;
+        opacity: 0.18;
+        z-index: 0;
+      }
 
-  .container img {
-    width: 170px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 16px;
-    box-shadow: 0 6px 28px rgba(255, 204, 0, 0.11);
-    border: 3px solid #facc15;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
+      /* Main heading with the new theme color */
+      .container h1 {
+        font-size: 2.2rem;
+        color: #e09c08;
+        margin-bottom: 14px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 12px rgba(234, 179, 8, 0.12);
+        position: relative;
+        z-index: 1;
+      }
 
-  .container img:hover {
-    transform: scale(1.09) rotate(-2deg);
-    box-shadow: 0 10px 36px rgba(255, 204, 0, 0.2);
-  }
+      /* Product image styling */
+      .container img {
+        width: 170px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 28px rgba(255, 187, 0, 0.12);
+        border: 3px solid #fcd34d;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
 
-  .desc {
-    font-size: 1.08rem;
-    color: #b45309;
-    margin-bottom: 20px;
-    line-height: 1.6;
-    background: linear-gradient(90deg, #fff8e1 60%, #ffefcc 100%);
-    border-radius: 10px;
-    padding: 12px 10px;
-    box-shadow: 0 2px 10px rgba(202, 138, 4, 0.06);
-  }
+      /* Image hover effect */
+      .container img:hover {
+        transform: scale(1.09) rotate(-2deg);
+        box-shadow: 0 10px 36px rgba(255, 204, 0, 0.2);
+      }
 
-  form {
-    margin-top: 10px;
-  }
+      /* Product description area */
+      .desc {
+        font-size: 1.08rem;
+        color: #c57a00;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        background: linear-gradient(90deg, #fff8dc 60%, #ffe8b3 100%);
+        border-radius: 10px;
+        padding: 12px 10px;
+        box-shadow: 0 2px 10px rgba(202, 138, 4, 0.07);
+      }
+      
+      /* Form label styling */
+      label {
+        font-weight: 600;
+        color: #d97706;
+        margin-bottom: 8px;
+        display: block;
+        text-align: left;
+      }
 
-  label {
-    font-weight: 600;
-    color: #92400e;
-    margin-bottom: 8px;
-    display: block;
-    text-align: left;
-  }
+      /* Quantity value display */
+      #qty-value {
+        font-weight: bold;
+        color: #eab308;
+      }
 
-  #qty-value {
-    font-weight: bold;
-    color: #d97706;
-  }
+      /* Range slider track */
+      input[type="range"] {
+        width: 100%;
+        height: 6px;
+        border-radius: 4px;
+        background: linear-gradient(to right, #fde047 0%, #fbbf24 100%);
+        -webkit-appearance: none;
+        appearance: none;
+        outline: none;
+        margin-bottom: 20px;
+      }
 
-  input[type="range"] {
-    width: 100%;
-    height: 6px;
-    border-radius: 4px;
-    background: linear-gradient(to right, #fcd34d 0%, #fde68a 100%);
-    appearance: none;
-    outline: none;
-    margin-bottom: 20px;
-  }
+      /* Range slider thumb */
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #f59e0b;
+        cursor: pointer;
+        box-shadow: 0 0 4px rgba(0,0,0,0.2);
+        transition: background 0.3s ease;
+      }
 
-  input[type="range"]::-webkit-slider-thumb {
-    appearance: none;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #d97706;
-    cursor: pointer;
-    box-shadow: 0 0 4px rgba(0,0,0,0.2);
-    transition: background 0.3s ease;
-  }
+      input[type="range"]::-webkit-slider-thumb:hover {
+        background: #e07b04;
+      }
+      
+      /* "Order Now" button styling */
+      .buy-btn {
+        background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 14px 36px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        box-shadow: 0 2px 14px rgba(217, 119, 6, 0.13);
+        letter-spacing: 1.2px;
+        margin-top: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+        width: 100%;
+        text-decoration: none;
+      }
 
-  input[type="range"]::-webkit-slider-thumb:hover {
-    background: #b45309;
-  }
+      /* Button hover effect */
+      .buy-btn:hover {
+        background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+        box-shadow: 0 8px 28px rgba(217, 119, 6, 0.22);
+        transform: translateY(-2px) scale(1.07);
+      }
 
-  .btn {
-    background: linear-gradient(90deg, #fcd34d 0%, #fde68a 100%);
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    padding: 14px 36px;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
-    box-shadow: 0 2px 14px rgba(202, 138, 4, 0.13);
-    margin-top: 10px;
-    display: block;
-    width: 100%;
-    text-decoration: none;
-  }
+    </style>
+</head>
+<body>
 
-  .btn:hover {
-    background: linear-gradient(90deg, #fde68a 0%, #fcd34d 100%);
-    box-shadow: 0 8px 28px rgba(202, 138, 4, 0.22);
-    transform: translateY(-2px) scale(1.05);
-  }
-
-  .pay-btn {
-    background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
-  }
-
-  .pay-btn:hover {
-    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
-  }
-</style>
-
-<div class="center-wrapper">
-  <div class="container">
-    <h1>Mango Ice Cream</h1>
-    <img src="https://media.istockphoto.com/id/609931052/photo/homemade-mango-icecream-in-a-cone-selective-focus.jpg?s=612x612&w=0&k=20&c=-tC4k0utVg287E-MGUfmsn7VWaEuoxrMBq9mbSc3d28=" alt="Mango Ice Cream">
-    
-    <div class="desc">
-      <strong>Total Price: ₹<span id="total-price">89</span></strong>
+    <div class="center-wrapper">
+        <div class="container">
+            <h1>Mango Ice Cream</h1>
+            <img src="https://media.istockphoto.com/id/609931052/photo/homemade-mango-icecream-in-a-cone-selective-focus.jpg?s=612x612&w=0&k=20&c=-tC4k0utVg287E-MGUfmsn7VWaEuoxrMBq9mbSc3d28=" alt="A cone of mango ice cream"
+            onerror="this.onerror=null;this.src='https://placehold.co/170x170/fffbe6/e09c08?text=Mango+Ice+Cream';">
+            
+            <div class="desc">
+              <strong>Total Price: ₹<span id="total-price">89</span></strong>
+            </div>
+      
+            <form onsubmit="event.preventDefault();">
+              <label for="quantity">Quantity: <span id="qty-value">1</span></label>
+              <input type="range" id="quantity" name="quantity" min="1" max="10" value="1" oninput="updatePrice(this.value)">
+              
+              <button class="buy-btn" type="submit">Order Now</button>
+            </form>
+        </div>
     </div>
+    
+    <script>
+      // The base price for a single item.
+      const basePrice = 89;
+    
+      // This function is called whenever the slider value changes.
+      function updatePrice(qty) {
+        // Update the text that shows the selected quantity.
+        document.getElementById('qty-value').innerText = qty;
+        // Calculate and update the total price.
+        document.getElementById('total-price').innerText = qty * basePrice;
+      }
+    </script>
 
-    <form action="/add-to-cart" method="post">
-      {% csrf_token %}
-      <label for="quantity">Quantity: <span id="qty-value">1</span></label>
-      <input type="range" id="quantity" name="quantity" min="1" max="10" value="1"
-        oninput="updatePrice(this.value)">
 
-      <button class="btn pay-btn" formaction="/pay-now" type="submit">Pay Now</button>
-    </form>
-  </div>
-</div>
 
-<script>
-  const basePrice = 89;
-
-  function updatePrice(qty) {
-    document.getElementById('qty-value').innerText = qty;
-    document.getElementById('total-price').innerText = qty * basePrice;
-  }
-</script>
 {% endblock %}
