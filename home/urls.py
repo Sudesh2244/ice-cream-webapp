@@ -32,6 +32,9 @@ urlpatterns = [
     path('cart8/', views.cart8, name='cart8'),
     path('cart9/', views.cart9, name='cart9'),
     path('cart10/', views.cart10, name='cart10'),
+
+
+    #this is path for payment and done page
     path('payment/', views.payment, name='payment'),
     path('done/', views.done, name='done'),  # This is the path for the done page after payment
 
