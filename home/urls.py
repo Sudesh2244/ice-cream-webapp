@@ -36,14 +36,14 @@ urlpatterns = [
 
     #this is path for payment and done page
     path('payment/', views.payment, name='payment'),
-    path('done/', views.done, name='done'),  # This is the path for the done page after payment
+    #path('done/', views.done, name='done'),  # This is the path for the done page after payment
 
 #this this path of payment 
 
     # Add other paths as needed
     # path('manage/', views.manage, name='manage'),
 
-    
+     #path("pay/", views.pay, name="pay"),
 
 
 # Example for manage page

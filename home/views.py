@@ -1,5 +1,4 @@
 from django.shortcuts import render,HttpResponse
-from datetime import datetime
 from home.models import Contact
 from django.contrib import messages
 
@@ -120,7 +119,54 @@ def cart10(request):
 ############################################################################################
 def payment(request):
     # This function can be used to handle specific view logic if needed
-    return render(request, 'home/payment.html')  # Replace 'payment.html' with your actual template
-def done(request):
+     return render(request, 'home/payment.html')  # Replace 'payment.html' with your actual template
+#def done(request):
     # This function can be used to handle specific view logic if needed
-    return render(request, 'home/done.html')  # Replace 'done.html' with your actual template
+ #   return render(request, 'home/done.html')  # Replace 'done.html' with your actual template
+##########################################################################################3333333
+
+
+#def pay(request):
+ #   return render(request, "pay.html")
+
+
+
+from django.shortcuts import redirect, render
+import paypalrestsdk
+
+def create_payment(request):
+    payment = paypalrestsdk.Payment({
+        "intent": "sale",
+        "payer": {"payment_method": "paypal"},
+        "redirect_urls": {
+            "return_url": "http://127.0.0.1:8000/payment/success/",
+            "cancel_url": "http://127.0.0.1:8000/payment/cancel/"
+        },
+        "transactions": [{
+            "item_list": {"items": [{
+                "name": "Test Product",
+                "sku": "001",
+                "price": "10.00",
+                "currency": "USD",
+                "quantity": 1
+            }]},
+            "amount": {"total": "10.00", "currency": "USD"},
+            "description": "Payment demo in sandbox mode"
+        }]
+    })
+
+    if payment.create():
+        for link in payment.links:
+            if link.rel == "approval_url":
+                # Redirect user to PayPal payment page
+                return redirect(link.href)
+    else:
+        return render(request, "error.html", {"error": payment.error})
+
+
+def payment_success(request):
+    return render(request, "success.html")
+
+
+def payment_cancel(request):
+    return render(request, "cancel.html")

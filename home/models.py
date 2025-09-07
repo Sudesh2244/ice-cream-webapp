@@ -6,4 +6,3 @@ class Contact(models.Model):
     message = models.TextField()
     #date = models.DateTimeField(auto_now_add=True)  # Automatically set the date when the contact is created
 
-    

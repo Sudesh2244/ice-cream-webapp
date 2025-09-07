@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Error</title>
+</head>
+<body>
+    <h2 style="color: red;">❌ Payment Error</h2>
+    <p>Something went wrong while processing your payment.</p>
+
+    {% if error %}
+        <p><strong>Error Details:</strong> {{ error }}</p>
+    {% endif %}
+
+    <a href="/">Go Back</a>
+</body>
+</html>

@@ -1,227 +1,82 @@
 {% extends "base.html" %}
 {% block body %}
 <style>
-  /* Inter is a fantastic choice for a clean, neutral UI */
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-  :root {
-    /* Defining a neutral color palette for consistency */
-    --c-bg: #f7f7f7;
-    --c-surface: #ffffff;
-    --c-border: #e5e7eb;
-    --c-text-primary: #111827; /* Near-black for high contrast */
-    --c-text-secondary: #6b7280;
-    --c-text-placeholder: #9ca3af;
-    --c-primary-action: #111827;
+  .payment-container {
+    margin-top: 60px;
+    margin-bottom: 60px;
   }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--c-bg);
-    color: var(--c-text-secondary);
-    margin: 0;
-    padding: 20px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  .center-wrapper {
-    min-height: calc(100vh - 40px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .container {
-    background: var(--c-surface);
-    border-radius: 16px;
-    /* A very subtle shadow for a clean, modern lift */
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.04), 0 4px 6px -4px rgb(0 0 0 / 0.04);
-    padding: 32px 36px;
-    max-width: 460px;
-    width: 100%;
-    border: 1px solid var(--c-border);
-  }
-
-  h1 {
-    text-align: center;
-    color: var(--c-text-primary);
-    margin-bottom: 28px;
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
-
-  .payment-options {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--c-border);
-  }
-
-  .payment-tab {
-    flex-grow: 1;
-    text-align: center;
-    padding: 0 8px 12px 8px; /* Padding at bottom for the underline */
-    color: var(--c-text-secondary);
-    font-weight: 500;
-    cursor: pointer;
-    user-select: none;
-    position: relative;
-    transition: color 0.25s ease;
-  }
-  
-  .payment-tab:hover {
-      color: var(--c-text-primary);
-  }
-
-  /* Elegant underline for the active tab */
-  .payment-tab::after {
-    content: '';
-    position: absolute;
-    bottom: -1px; /* Sits perfectly on top of the container's border-bottom */
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: var(--c-primary-action);
-    transform: scaleX(0);
-    transition: transform 0.25s ease-in-out;
-  }
-
-  .payment-tab.active {
-    color: var(--c-text-primary);
-    font-weight: 600;
-  }
-  
-  .payment-tab.active::after {
-    transform: scaleX(1);
-  }
-
-  .payment-section {
-    display: none;
-    margin-top: 24px;
-  }
-
-  .payment-section.active {
-    display: block;
-  }
-
-  label {
-    display: block;
-    margin: 16px 0 8px;
-    color: var(--c-text-primary);
-    font-weight: 500;
-    font-size: 0.875rem;
-  }
-
-  input, select {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--c-border);
-    background-color: var(--c-surface);
-    font-size: 1rem;
-    color: var(--c-text-primary);
-    font-weight: 500;
-    box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  
-  input::placeholder {
-      color: var(--c-text-placeholder);
-  }
-
-  /* Subtle ring focus for accessibility without using harsh colors */
-  input:focus, select:focus {
-    outline: none;
-    border-color: #a0a0a0;
-    box-shadow: 0 0 0 3px rgb(0 0 0 / 0.05);
-  }
-
-  .btn {
-    background: var(--c-primary-action);
-    color: var(--c-surface);
+  .payment-card {
+    box-shadow: 0 8px 32px rgba(123,63,0,0.12);
+    border-radius: 18px;
     border: none;
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 1rem;
+    background: linear-gradient(120deg, #fffbe8 0%, #e6fff7 100%);
+    padding: 2rem 1.5rem;
+  }
+  .payment-title {
+    color: #7B3F00;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 2rem;
+  }
+  .payment-text {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+  .btn-paypal {
+    background: #0070ba;
+    color: #fff;
     font-weight: 600;
-    cursor: pointer;
-    margin-top: 32px;
-    width: 100%;
-    transition: background-color 0.2s ease, transform 0.15s ease;
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    transition: background 0.2s;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,112,186,0.08);
   }
-
-  .btn:hover {
-    background: #374151; /* A slightly lighter black for hover */
-    transform: translateY(-1px);
+  .btn-paypal:hover {
+    background: #005c9e;
+    color: #fff;
   }
-
-  .btn:active {
-    transform: translateY(0);
+  .icecream-img {
+    width: 120px; /* Increased size for better visibility */
+    height: 120px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(123,63,0,0.15);
+    border: 3px solid #fff;
   }
 </style>
 
-<div class="center-wrapper">
-  <div class="container">
-    <h1>Payment Details</h1>
+<div class="container payment-container">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="card payment-card">
+        <div class="card-body text-center">
+          {% if flavor.image %}
+            <img src="{{ flavor.image.url }}" alt="{{ flavor.name }} Ice Cream" class="icecream-img">
+          {% endif %}
+          <h2 class="payment-title mb-3">Buy {{ flavor.name|default:"Fresh" }} Ice Cream 🍦</h2>
+          <p class="payment-text">You've selected our delicious <strong>{{ flavor.name }}</strong> flavor. Make your payment securely with PayPal.</p>
+          
+          <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+            <input type="hidden" name="cmd" value="_xclick">
+            <input type="hidden" name="business" value="sb-6fbs145478947@business.example.com">
+            <input type="hidden" name="item_name" value="{{ flavor.name }} Ice Cream">
+            <input type="hidden" name="amount" value="{{ flavor.price }}">
+            <input type="hidden" name="currency_code" value="INR">
+            <button type="submit" class="btn btn-paypal">
+              <i class="bi bi-paypal"></i> Pay ₹{{ flavor.price }} with PayPal
+            </button>
+          </form>
 
-    <div class="payment-options">
-      <div class="payment-tab active" data-method="card">Card</div>
-      <div class="payment-tab" data-method="upi">UPI</div>
-      <div class="payment-tab" data-method="wallet">Wallet</div>
+          <div class="mt-4">
+            <small class="text-muted">Your payment is processed securely. We do not store your card details.</small>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <form>
-      <div class="payment-section active" id="card">
-        <label for="card-name">Name on Card</label>
-        <input id="card-name" type="text" placeholder="Full Name">
-        <label for="card-num">Card Number</label>
-        <input id="card-num" type="text" placeholder="0000 0000 0000 0000">
-        <label for="card-exp">Expiry Date</label>
-        <input id="card-exp" type="text" placeholder="MM / YY">
-        <label for="card-cvv">CVV</label>
-        <input id="card-cvv" type="password" placeholder="123">
-      </div>
-
-      <div class="payment-section" id="upi">
-        <label for="upi-id">UPI ID</label>
-        <input id="upi-id" type="text" placeholder="yourname@bank">
-      </div>
-
-      <div class="payment-section" id="wallet">
-        <label for="wallet-select">Select Wallet</label>
-        <select id="wallet-select">
-          <option>Paytm</option>
-          <option>PhonePe</option>
-          <option>Google Pay</option>
-          <option>Amazon Pay</option>
-        </select>
-        <label for="wallet-mobile">Registered Mobile</label>
-        <input id="wallet-mobile" type="text" placeholder="10-digit mobile number">
-      </div>
-
-      <button class="btn pay-btn" formaction="/done" type="submit">Pay Securely</button>
-    </form>
   </div>
 </div>
-
-<script>
-  // This JavaScript code remains unchanged.
-  const tabs = document.querySelectorAll(".payment-tab");
-  const sections = document.querySelectorAll(".payment-section");
-
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      tabs.forEach(t => t.classList.remove("active"));
-      sections.forEach(sec => sec.classList.remove("active"));
-      
-      tab.classList.add("active");
-      const targetSection = document.getElementById(tab.dataset.method);
-      if(targetSection) {
-        targetSection.classList.add("active");
-      }
-    });
-  });
-</script>
 {% endblock %}
