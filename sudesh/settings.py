@@ -89,22 +89,15 @@ WSGI_APPLICATION = 'sudesh.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 #########3
-#DATABASES = {
- #   'default': {
-  #      'ENGINE': 'django.db.backends.mysql',
-   #     'NAME': 'icecreamstore',
-    #    'USER': 'freshicecrean',
-     #   'PASSWORD': ' Sudesh@1104',
-      #  'HOST': '127.0.0.1',
-       # 'PORT': '3306',
-    #}
-#}
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': str(BASE_DIR / 'db.sqlite3'),
-    }
-}
+
+ 
+
+# Ensure this directory exists or remove it if not needed
+# STATICFILES_DIRS = [
+#     BASE_DIR / "static",   
+# ]
+
+
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
@@ -140,8 +133,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = '/static/'
+# Only include directories that actually exist
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'home/static')]
-STATICFILES_DIRS = [os.path.join(str(BASE_DIR), 'sudesh/static')]
+STATIC_ROOT = os.path.join(str(BASE_DIR), 'staticfiles')
 STATIC_ROOT = os.path.join(str(BASE_DIR), 'staticfiles')
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

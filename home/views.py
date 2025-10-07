@@ -22,7 +22,7 @@ def contact(request):
               return f"{self.name} - {self.email}"
 
         contact.save()
-        messages.success(request, "Your message has been send.")
+       # messages.success(request, "Your message has been send.")
 
         
         
